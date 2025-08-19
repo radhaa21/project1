@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Gallery</title>
+  <style>
+    img {
+      width: 200px;
+      height: auto;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      flex-direction: column;
+    }
+
+    .lightbox img {
+      max-width: 80%;
+      max-height: 80%;
+    }
+
+    .close, .prev, .next {
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Gallery</h1>
+
+  <div class="filters">
+    <button onclick="filterImages('all')">All</button>
+    <button onclick="filterImages('nature')">Nature</button>
+    <button onclick="filterImages('city')">City</button>
+  </div>
+
+  <div class="gallery">
+    <img src="https://thumbs.dreamstime.com/b/concept-father-s-day-happy-family-dad-child-daughter-back-nature-park-149563964.jpg?w=768" class="gallery-item nature">
+    <img src="https://thumbs.dreamstime.com/b/sun-moon-merging-together-symbolizing-spring-equinox-nature-daytime-nighttime-equal-length-cloudy-dark-sky-362022783.jpg?w=992" class="gallery-item nature">
+    <img src="https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-gra-130247647.jpg?w=992" 
+    <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/0a/4b/53/85.jpg" class="gallery-item nature">
+  <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/0a/4b/53/85.jpg" class="gallery-item city">
+  <img src="https://cdn.wallpapersafari.com/5/60/0zy1o8.jpg"class="gallery-item city">
+  <img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq3yU3S-goEF81thEhzR3nRCCAi7AZBOHWnA&s"class="gallery-item city">
+  <img src="https://i.ytimg.com/vi/sP3OVEOUyQc/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDOQ1X-LQC_umeLtxdgj9r1oEd-rQ"class="gallery-item city">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Anand_Sagar%2C_Shegaon..JPG/640px-Anand_Sagar%2C_Shegaon..JPG"class="gallery-item city">
+  </div>
+
+  <div id="lightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Large view" />
+    <div>
+      <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+      <button class="next" onclick="changeImage(1)">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+    const images = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let currentIndex = 0;
+
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        currentIndex = index;
+        lightboxImg.src = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    function changeImage(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = images.length - 1;
+      if (currentIndex >= images.length) currentIndex = 0;
+      lightboxImg.src = images[currentIndex].src;
+    }
+
+    function filterImages(category) {
+      images.forEach(img => {
+        if (category === 'all' || img.classList.contains(category)) {
+          img.style.display = 'inline';
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
